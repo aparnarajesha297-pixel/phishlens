@@ -1,0 +1,17 @@
+# dvc repro  -> re-runs only the stages whose inputs changed
+stages:
+  prepare:
+    cmd: python -m phishlens.cli prepare
+    deps: [data/raw/labeled_pages.json, src/phishlens/data.py, src/phishlens/preprocess.py]
+    params: [params_proto.yaml:]
+    outs: [artifacts/proto/train.json, artifacts/proto/val.json, artifacts/proto/test.json, artifacts/proto/vocab.json]
+  train_generator:
+    cmd: python -m phishlens.cli train-generator
+    deps: [artifacts/proto/train.json, artifacts/proto/val.json, src/phishlens/models/generator.py]
+    outs: [artifacts/proto/generator.pt]
+    metrics: [artifacts/proto/generator_metrics.json: {cache: false}]
+  train_and_evaluate:
+    cmd: python -m phishlens.cli train-evaluate
+    deps: [artifacts/proto/generator.pt, artifacts/proto/test.json, src/phishlens/models/classifier.py, src/phishlens/pipeline.py]
+    outs: [model/]
+    metrics: [artifacts/proto/results.json: {cache: false}]

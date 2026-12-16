@@ -1,0 +1,57 @@
+# Prototype profile: same pipeline as params.yaml, scaled to run on a laptop CPU in minutes.
+# Use params.yaml for the full reproduction on a GPU.
+
+seed: 42
+seeds: [42, 43]
+
+data:
+  path: data/raw/labeled_pages.json
+  subset_pages: 3000          # stratified sample of the 31,462 pages
+  split: [0.70, 0.10, 0.20]
+  max_url_len: 80
+  max_urls_per_page: 16
+
+generator:
+  d_model: 128
+  n_heads: 4
+  num_layers: 2
+  prefix_encoder_layers: 1
+  ff: 256
+  dropout: 0.1
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  batch_size: 128
+  epochs: 8
+  patience: 2
+  label_smoothing: 0.1
+  max_prefix_len: 40
+  max_completion_len: 64
+  max_pairs: 20000
+
+sampling:
+  top_p: 0.8
+  temperature: 0.8
+  repetition_penalty: 1.1
+  candidates: 3
+  short_url_threshold: 20
+
+classifier:
+  emb_dim: 48
+  cnn_channels: [64, 64, 128, 128]
+  cnn_kernels: [3, 5, 7, 9]
+  url_emb_dim: 128
+  attn_dim: 64
+  attn_heads: 2
+  use_attention: true
+  use_mask: true
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  label_smoothing: 0.05
+  dropout: 0.1
+  batch_size: 32
+  epochs: 8
+  patience: 3
+
+augmentation:
+  mode: add_pages
+  random_suffix_len: 22

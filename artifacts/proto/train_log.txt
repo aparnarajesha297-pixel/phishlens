@@ -1,0 +1,47 @@
+[none] seed 42: 2100 training pages {}
+  seed 42 epoch 1: val AUC 0.7944
+  seed 42 epoch 2: val AUC 0.8233
+  seed 42 epoch 3: val AUC 0.8691
+  seed 42 epoch 4: val AUC 0.8813
+  seed 42 epoch 5: val AUC 0.8441
+  seed 42 epoch 6: val AUC 0.8762
+  seed 42 epoch 7: val AUC 0.8792
+[none] seed 43: 2100 training pages {}
+  seed 43 epoch 1: val AUC 0.7881
+  seed 43 epoch 2: val AUC 0.8378
+  seed 43 epoch 3: val AUC 0.8656
+  seed 43 epoch 4: val AUC 0.8745
+  seed 43 epoch 5: val AUC 0.8486
+  seed 43 epoch 6: val AUC 0.8678
+  seed 43 epoch 7: val AUC 0.8706
+[add_pages] seed 42: 4200 training pages {'short_urls': 1026, 'unique_prefixes': 956, 'completed': 956, 'pages_changed': 654}
+  seed 42 epoch 1: val AUC 0.8547
+  seed 42 epoch 2: val AUC 0.8710
+  seed 42 epoch 3: val AUC 0.8927
+  seed 42 epoch 4: val AUC 0.8755
+  seed 42 epoch 5: val AUC 0.8920
+  seed 42 epoch 6: val AUC 0.8822
+[add_pages] seed 43: 4200 training pages {'short_urls': 1026, 'unique_prefixes': 956, 'completed': 956, 'pages_changed': 654}
+  seed 43 epoch 1: val AUC 0.8124
+  seed 43 epoch 2: val AUC 0.8807
+  seed 43 epoch 3: val AUC 0.8650
+  seed 43 epoch 4: val AUC 0.8517
+  seed 43 epoch 5: val AUC 0.8676
+[random_suffix] seed 42: 4200 training pages {'short_urls': 1026, 'unique_prefixes': 956, 'completed': 956, 'pages_changed': 654}
+  seed 42 epoch 1: val AUC 0.8726
+  seed 42 epoch 2: val AUC 0.8889
+  seed 42 epoch 3: val AUC 0.8958
+  seed 42 epoch 4: val AUC 0.8554
+  seed 42 epoch 5: val AUC 0.8831
+  seed 42 epoch 6: val AUC 0.8508
+[random_suffix] seed 43: 4200 training pages {'short_urls': 1026, 'unique_prefixes': 956, 'completed': 956, 'pages_changed': 654}
+  seed 43 epoch 1: val AUC 0.8109
+  seed 43 epoch 2: val AUC 0.8841
+  seed 43 epoch 3: val AUC 0.8596
+  seed 43 epoch 4: val AUC 0.8823
+  seed 43 epoch 5: val AUC 0.8748
+total minutes: 25.8
+add_pages  auc 0.8687±0.0067  ap 0.8803±0.0052  precision 0.7639±0.0781  recall 0.8024±0.0741  f1 0.7790±0.0058  fpr 0.2516±0.1279
+none  auc 0.8656±0.0121  ap 0.8764±0.0149  precision 0.7753±0.0921  recall 0.7872±0.0812  f1 0.7764±0.0068  fpr 0.2352±0.1419
+random_suffix  auc 0.8669±0.0098  ap 0.8773±0.0097  precision 0.7561±0.0006  recall 0.7905±0.0048  f1 0.7729±0.0020  fpr 0.2484±0.0023
+{"checks": {"auc_not_worse_than_baseline": true, "recall_at_least_0.8": true, "fpr_at_most_0.2": false}, "passed": false, "paired_t": {"t": 0.8235294117646627, "p": 0.5614171127961962}}

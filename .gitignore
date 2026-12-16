@@ -1,0 +1,10 @@
+data/raw/
+artifacts/*/train.json
+artifacts/*/val.json
+artifacts/*/test.json
+logs/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/

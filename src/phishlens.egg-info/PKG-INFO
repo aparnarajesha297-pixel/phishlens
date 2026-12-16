@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: phishlens
+Version: 0.1.0
+Summary: Page-level phishing detection with prefix-conditioned URL completion (reimplementation of Asiri & Alasmari, Sci Rep 2026)
+Requires-Python: >=3.10
+Requires-Dist: torch>=2.1
+Requires-Dist: numpy
+Requires-Dist: scikit-learn
+Requires-Dist: scipy
+Requires-Dist: pyyaml

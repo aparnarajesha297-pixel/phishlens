@@ -1,0 +1,14 @@
+# training + tests (install CPU or CUDA torch separately: https://pytorch.org)
+torch>=2.1
+numpy
+scikit-learn
+scipy
+pyyaml
+fastapi>=0.110
+uvicorn[standard]>=0.29
+httpx
+pytest
+# optional, for the full FDE toolchain
+# dvc
+# mlflow
+# evidently
